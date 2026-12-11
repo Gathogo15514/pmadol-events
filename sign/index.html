@@ -220,8 +220,12 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px;padding:0}
 .check b{display:block}
 </style>
 <style>
-#privacy table{font-size:14px;margin:6px 0 8px}
-#privacy td:first-child{font-weight:600;width:28%}
+#privacy .dl{display:grid;gap:0;border-top:1px solid var(--line)}
+#privacy .di{padding:12px 0;border-bottom:1px solid var(--line)}
+#privacy .di b{display:block;font-size:15px;margin-bottom:4px}
+#privacy .di p{margin:0 0 2px;font-size:14px;color:var(--ink)}
+#privacy .di p span{display:inline-block;min-width:6.5em;color:var(--mute);font-size:13px}
+@media(max-width:600px){#privacy .di p span{display:block;min-width:0}}
 #privacy h3{font-size:20px;margin:22px 0 6px}
 #privacy p,#privacy li{font-size:15px;margin:0 0 8px}
 #privacy ul{padding-left:20px;margin:0}
@@ -230,23 +234,20 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px;padding:0}
 <section class="s" id="privacy">
  <header><h2>How we handle your data</h2><p>This notice tells you what PMadol Chess Club does with the details on this form, as section 29 of the Data Protection Act, 2019 requires. PMadol Chess Club is the data controller.</p></header>
  <div>
-  <div class="scroll"><table class="stack">
-   <thead><tr><th>What we collect</th><th>Why we need it</th><th>Who can see it</th></tr></thead>
-   <tbody>
-    <tr><td>Name, date of birth, gender, nationality</td><td>To register you for the National League, tournaments, Chess Kenya and FIDE, and to check age rules</td><td>Club officials, Chess Kenya, event organisers, FIDE</td></tr>
-    <tr><td>National ID or passport number</td><td>To confirm your identity for league and federation registration, and for hotel and travel bookings</td><td>Club officials only, and an organiser or hotel only when they require it</td></tr>
-    <tr><td>Two phone numbers and email</td><td>To contact you about games, training, travel, fees and pay</td><td>Club officials and your coach or team captain</td></tr>
-    <tr><td>Residence and county</td><td>To plan pick-up points and travel</td><td>Club officials and the coach in charge of a trip</td></tr>
-    <tr><td>Two emergency contacts</td><td>To reach someone close to you if something happens</td><td>Club officials and the coach in charge of a trip</td></tr>
-    <tr><td>Medical information (optional)</td><td>Only to keep you safe and help medical staff in an emergency</td><td>The coach in charge of a trip and medical staff treating you, only when needed</td></tr>
-    <tr><td>KRA PIN and payment details (coaches, optional)</td><td>To pay you as your contract sets out</td><td>The club official who handles payments</td></tr>
-    <tr><td>Signature and signed copy</td><td>As proof of this agreement</td><td>Club officials</td></tr>
-    <tr><td>Photos and video</td><td>Club news and publicity, only if you gave media consent</td><td>The public, where published</td></tr>
-   </tbody>
-  </table></div>
+  <div class="dl">
+<div class="di"><b>Name, date of birth, gender, nationality</b><p><span>Why</span>To register you for the National League, tournaments, Chess Kenya and FIDE, and to check age rules</p><p><span>Who sees it</span>Club officials, Chess Kenya, event organisers, FIDE</p></div>
+<div class="di"><b>National ID or passport number</b><p><span>Why</span>To confirm your identity for league and federation registration, and for hotel and travel bookings</p><p><span>Who sees it</span>Club officials only, and an organiser or hotel only when they require it</p></div>
+<div class="di"><b>Two phone numbers and email</b><p><span>Why</span>To contact you about games, training, travel, fees and pay</p><p><span>Who sees it</span>Club officials and your coach or team captain</p></div>
+<div class="di"><b>Residence and county</b><p><span>Why</span>To plan pick-up points and travel</p><p><span>Who sees it</span>Club officials and the coach in charge of a trip</p></div>
+<div class="di"><b>Two emergency contacts</b><p><span>Why</span>To reach someone close to you if something happens</p><p><span>Who sees it</span>Club officials and the coach in charge of a trip</p></div>
+<div class="di"><b>Medical information (optional)</b><p><span>Why</span>Only to keep you safe and help medical staff in an emergency</p><p><span>Who sees it</span>The coach in charge of a trip and medical staff treating you, only when needed</p></div>
+<div class="di"><b>KRA PIN and payment details (coaches, optional)</b><p><span>Why</span>To pay you as your contract sets out</p><p><span>Who sees it</span>The club official who handles payments</p></div>
+<div class="di"><b>Signature and signed copy</b><p><span>Why</span>As proof of this agreement</p><p><span>Who sees it</span>Club officials</p></div>
+<div class="di"><b>Photos and video</b><p><span>Why</span>Club news and publicity, only if you gave media consent</p><p><span>Who sees it</span>The public, where published</p></div>
+  </div>
 
   <h3>Where it is kept</h3>
-  <p>In the club's private online register, which only authorised club officials can open; in the club's official email and WhatsApp when you send your signed copy; and in any paper copies, which are kept locked. The online register is hosted by an online service whose servers may be outside Kenya. You consent to that transfer under section 48 of the Act.</p>
+  <p>In the club's private register, a Google Form and Sheet that only authorised club officials can open; in the club's official email and WhatsApp when you send your signed copy; and in any paper copies, which are kept locked. Google's servers may be outside Kenya. You consent to that transfer under section 48 of the Act.</p>
 
   <h3>How long we keep it</h3>
   <ul>
@@ -653,8 +654,21 @@ async function done(r){
  try{await document.fonts.ready}catch(e){}
  const url=await render(r);$('#copy').src=url;r._png=url;
  const sv=$('#saved');sv.textContent='';
- if(db){try{const {_png,...d}=r;await db.doc('signings/'+r.ref).set(d);sv.textContent='Saved to the club register.'}catch(e){sv.textContent='Not saved to the club register from this device. Send it on WhatsApp instead.'}}
+ let saved=false;
+ if(db){try{const {_png,...d}=r;await db.doc('signings/'+r.ref).set(d);saved=true}catch(e){}}
+ if(!saved)saved=await sendForm(r);
+ sv.textContent=saved?'Your signing has been saved to the PMadol register. Please still send your signed copy on WhatsApp.':'Please send your signed copy to the club on WhatsApp so it is recorded.';
 }
+
+// ---------- Google Form register ----------
+const GF={url:'',ids:{ref:'',role:'',name:'',pid:'',phone:'',phone2:'',email:'',emerg:'',signed:'',details:'',sig1:'',sig2:''}};
+function smallSig(src){return new Promise(res=>{if(!src)return res('');const i=new Image();i.onload=()=>{const w=320,h=Math.round(i.height*w/i.width),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(i,0,0,w,h);res(c.toDataURL('image/jpeg',.6))};i.onerror=()=>res('');i.src=src})}
+async function sendForm(r){if(!GF.url)return false;try{
+ const v={ref:r.ref,role:r.role,name:r.name,pid:r.pid||r.cid,phone:r.phone||r.cphone,phone2:r.phone2||r.cphone2,email:r.email||r.cemail,
+  emerg:[E(r.e1name,r.e1rel,r.e1phone),E(r.e2name,r.e2rel,r.e2phone)].filter(Boolean).join('; '),signed:r.signedText,details:summary(r),
+  sig1:await smallSig(r.sigS),sig2:await smallSig(r.sigG)};
+ const b=new URLSearchParams();for(const k in GF.ids)if(GF.ids[k])b.append(GF.ids[k],v[k]||'');
+ await fetch(GF.url,{method:'POST',mode:'no-cors',body:b});return true}catch(e){return false}}
 
 const E=(n,r,p)=>n?`${n} (${r}), ${p}`:'';
 function rows(r){if(r.role==='Player-coach')return[
