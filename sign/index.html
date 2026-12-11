@@ -158,9 +158,9 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px;padding:0}
   <div class="grid">
    <label class="f full">Coaching qualifications and titles <span class="h">e.g. FIDE Trainer, School Instructor, Chess Kenya certified trainer, arbiter</span><input name="ccert" required></label>
    <label class="f">Coaching role at PMadol<select name="crole" required><option value="">Choose</option><option>Head coach</option><option>Team coach and captain</option><option>Coach</option><option>Assistant coach</option><option>Player-coach</option><option>Volunteer coach</option></select></label>
-   <label class="f">KRA PIN <span class="h">for paid coaches</span><input name="ckra" autocomplete="off"></label>
+   <label class="f">KRA PIN <span class="h">optional</span><input name="ckra" autocomplete="off"></label>
    <label class="f full">Students or groups you will coach <span class="h">as agreed with the club, e.g. junior group, school club, online beginners</span><input name="cgroups"></label>
-   <label class="f full">Payment details <span class="h">M-Pesa number or bank, for paid coaching</span><input name="cpay"></label>
+   <label class="f full">Payment details <span class="h">optional: M-Pesa number or bank, if your contract includes pay</span><input name="cpay"></label>
   </div>
  </div>
  <h3 class="sub">Emergency contacts</h3>
@@ -239,7 +239,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px;padding:0}
     <tr><td>Residence and county</td><td>To plan pick-up points and travel</td><td>Club officials and the coach in charge of a trip</td></tr>
     <tr><td>Two emergency contacts</td><td>To reach someone close to you if something happens</td><td>Club officials and the coach in charge of a trip</td></tr>
     <tr><td>Medical information (optional)</td><td>Only to keep you safe and help medical staff in an emergency</td><td>The coach in charge of a trip and medical staff treating you, only when needed</td></tr>
-    <tr><td>KRA PIN and payment details (coaches)</td><td>To pay you and meet tax obligations</td><td>The club official who handles payments</td></tr>
+    <tr><td>KRA PIN and payment details (coaches, optional)</td><td>To pay you as your contract sets out</td><td>The club official who handles payments</td></tr>
     <tr><td>Signature and signed copy</td><td>As proof of this agreement</td><td>Club officials</td></tr>
     <tr><td>Photos and video</td><td>Club news and publicity, only if you gave media consent</td><td>The public, where published</td></tr>
    </tbody>
@@ -285,7 +285,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px;padding:0}
 
   <div data-role="Coach Player-coach" hidden>
    <label class="check"><input type="checkbox" name="d_coi" required><span><b>Conflict of interest, confidentiality and non-solicitation</b>I have read sections C4 and C5, including the rules for player-coaches. I will not privately coach, recruit or take payment from PMadol members outside the club without written approval.</span></label>
-   <label class="check"><input type="checkbox" name="d_con" required><span><b>Engagement and pay</b>I understand from section C2 that I am engaged as an independent coach, not an employee under the Employment Act, 2007, that my rate is set in a separate written letter, and that I handle my own tax with KRA.</span></label>
+   <label class="check"><input type="checkbox" name="d_con" required><span><b>Engagement and pay</b>I understand from section C2 that I am engaged as an independent coach, not an employee under the Employment Act, 2007, and that my pay, if any, and any tax arrangements follow my written contract with the club.</span></label>
    <fieldset style="margin:22px 0 0"><legend>Interests to declare</legend><div class="opts two">
     <label class="opt"><input type="radio" name="coi" value="None" required><b>Nothing to declare</b>I do not coach for, own or work with another club, academy or school programme that competes with PMadol.</label>
     <label class="opt"><input type="radio" name="coi" value="Declared"><b>I have interests to declare</b>I list them below. The club will agree how to manage them in writing.</label>
@@ -542,11 +542,11 @@ const T=[
 'If the coach cannot attend a session or event, they tell the club as early as possible, and at least 24 hours before except in an emergency, and help arrange cover the club approves.',
 'The coach never uses humiliation, threats or physical punishment, and follows section A3 with every player under 18.',
 'A coach working or travelling with players under 18 holds a valid Certificate of Good Conduct from the DCI, gives the club a copy, and renews it as the club requires.']},
-{p:'C',id:'C2',t:'Engagement and pay',law:'Employment Act, 2007; Income Tax Act (Cap. 470).',s:'You are an independent coach, not an employee, unless a separate contract says so. Your rate is set in a letter, you are paid on time against your records, and you handle your own tax.',c:[
+{p:'C',id:'C2',t:'Engagement and pay',law:'Employment Act, 2007; Law of Contract Act (Cap. 23).',s:'You are an independent coach, not an employee, unless a separate contract says so. Whether you are paid, how much and how, including any tax arrangements, is set by your written contract with the club.',c:[
 'The coach is engaged as an independent coach for the 2027 season, not as an employee under the Employment Act, 2007, unless a separate written employment contract says otherwise.',
-'The coach is responsible for their own income tax under the Income Tax Act and for registration with KRA, and gives the club a KRA PIN where the law requires it.',
-'The coach\'s rate (per session, per month, per league round or per event), payment dates and any allowances are set in a written engagement letter. Nothing is payable that is not in that letter or agreed in writing.',
-'The club pays for work actually delivered, against attendance records or an invoice, through the payment details on this form, on the agreed dates. The coach raises any late or missing payment with the club in writing.',
+'Any tax arrangements, including whether a KRA PIN is needed, follow the coach\'s written contract with the club. The club does not require a KRA PIN unless the contract or Kenyan law calls for one.',
+'Whether a coach is paid, the rate (per session, per month, per league round or per event), payment dates and any allowances are set in the coach\'s written contract with the club. Nothing is payable that is not in that contract or agreed in writing.',
+'Where the contract includes pay, the club pays for work actually delivered, against attendance records or an invoice, through the payment details the coach gives, on the agreed dates. The coach raises any late or missing payment with the club in writing.',
 'Tournament duty, travel, accommodation and other expenses are paid only if approved in advance, and against receipts.',
 'The club makes no deductions from a coach\'s pay except those required by law or agreed in writing. Volunteer coaches are not paid, but approved expenses are refunded.',
 'For a player-coach, coaching pay and player fees are separate. The club may offset one against the other only if the player-coach agrees in writing.']},
