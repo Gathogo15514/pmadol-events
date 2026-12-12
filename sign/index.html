@@ -661,7 +661,7 @@ async function done(r){
 }
 
 // ---------- Google Form register ----------
-const GF={url:'',ids:{ref:'',role:'',name:'',pid:'',phone:'',phone2:'',email:'',emerg:'',signed:'',details:'',sig1:'',sig2:''}};
+const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdeqW1Yz5yzhlX-mc_9FhksJVLXzZg4vEfnliKRT0Q7hj5KuQ/formResponse',ids:{ref:'entry.1258282676',role:'entry.816507868',name:'entry.576873665',pid:'entry.608998168',phone:'entry.1098485373',phone2:'entry.709975804',email:'entry.865621137',emerg:'entry.344894224',signed:'entry.946531454',details:'entry.1222415673',sig1:'entry.1172794163',sig2:'entry.1915802169'}};
 function smallSig(src){return new Promise(res=>{if(!src)return res('');const i=new Image();i.onload=()=>{const w=320,h=Math.round(i.height*w/i.width),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(i,0,0,w,h);res(c.toDataURL('image/jpeg',.6))};i.onerror=()=>res('');i.src=src})}
 async function sendForm(r){if(!GF.url)return false;try{
  const v={ref:r.ref,role:r.role,name:r.name,pid:r.pid||r.cid,phone:r.phone||r.cphone,phone2:r.phone2||r.cphone2,email:r.email||r.cemail,
